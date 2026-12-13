@@ -1,0 +1,25 @@
+---
+layout: base.njk
+---
+{% set c = concepts | trouver(theme) %}
+{% set prev = collections.analyses | getNextCollectionItem %}
+{% set next = collections.analyses | getPreviousCollectionItem %}
+<article class="band art" style="--k:var({{ c.k }})">
+  <div class="narrow">
+    <a class="back" href="/#analyses">← Toutes les analyses</a>
+    <div class="tagl rv"><span class="dot"></span>{{ c.fr | e }}{% if c.ar %} · <em>{{ c.ar | e }}</em>{% endif %}</div>
+    <h1 class="rv" style="--d:1">{{ title | e }}</h1>
+    <div class="meta rv" style="--d:2">{{ page.date | dateFr }} · {{ content | lecture }} min de lecture · {{ site.auteur }}</div>
+    {% if resume %}<p class="chapo rv" style="--d:3">{{ resume | e }}</p>{% endif %}
+    <div class="prose rv" style="--d:4">
+{{ content | safe }}
+    </div>
+    {% if prev or next %}<nav class="pn" aria-label="Autres analyses">
+      {% if prev %}<a href="{{ prev.url }}"><small>← Analyse précédente</small><span>{{ prev.data.title | e }}</span></a>{% endif %}
+      {% if next %}<a class="nx" href="{{ next.url }}"><small>Analyse suivante →</small><span>{{ next.data.title | e }}</span></a>{% endif %}
+    </nav>{% endif %}
+  </div>
+</article>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":{{ title | json | safe }},"description":{{ (resume or "") | plain | json | safe }},"inLanguage":"fr","datePublished":"{{ page.date | iso }}","author":{"@type":"Person","name":{{ site.auteur | json | safe }}},"publisher":{"@type":"Organization","name":{{ site.titre | json | safe }}},"mainEntityOfPage":"{{ site.url }}{{ page.url }}","about":{{ c.fr | json | safe }}}
+</script>

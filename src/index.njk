@@ -1,0 +1,95 @@
+---
+layout: base.njk
+permalink: /
+---
+<header class="band hero" id="top">
+  <p class="arab rv" lang="ar" dir="rtl">الحكمة المتعالية</p>
+  <p class="ar rv" style="--d:1">Mullā Ṣadrā · al-Ḥikma al-Mutaʿāliya · basīṭ al-ḥaqīqa kull al-ashyāʾ</p>
+  <h1 id="ttl">La réalité simple est <em>toutes choses</em></h1>
+  {% if accueil.hero_intro %}<p class="lede rv" style="--d:6">{{ accueil.hero_intro | e }}</p>{% endif %}
+  <div class="cta rv" style="--d:8"><a class="btn main" href="#analyses">Lire les analyses</a><a class="btn" href="#tradition">La tradition</a></div>
+  <div class="prism" id="prism">
+    <svg viewBox="0 0 1000 470" role="img" aria-label="Un rayon de lumière blanche traverse un prisme et se divise en six rayons colorés, chacun nommant une thèse de Mullā Ṣadrā">
+      <defs>
+        <linearGradient id="beamg" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".4" stop-color="#fff"/><stop offset="1" stop-color="#fff"/></linearGradient>
+        <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".92"/><stop offset=".5" stop-color="#e3e8ff" stop-opacity=".5"/><stop offset="1" stop-color="#c6b8ff" stop-opacity=".55"/></linearGradient>
+        <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity=".1"/></linearGradient>
+        <linearGradient id="inner" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ffe7a8"/></linearGradient>
+        <filter id="soft" filterUnits="userSpaceOnUse" x="-300" y="-200" width="1700" height="900"><feGaussianBlur stdDeviation="9"/></filter>
+        <filter id="halo" filterUnits="userSpaceOnUse" x="-300" y="-200" width="1700" height="900"><feGaussianBlur stdDeviation="26"/></filter>
+      </defs>
+      <g class="rg"><g id="rayset" class="rays"></g></g>
+      <g class="pg">
+        <ellipse cx="420" cy="430" rx="250" ry="16" fill="#6c68a8" opacity=".16" filter="url(#soft)"/>
+        <line x1="-40" y1="270" x2="352" y2="242" stroke="#fff" stroke-width="26" opacity=".85" filter="url(#soft)"/>
+        <line class="beam" pathLength="1" x1="-40" y1="270" x2="352" y2="242" stroke="url(#beamg)" stroke-width="6" stroke-linecap="round"/>
+        <line class="pulse" pathLength="1" x1="-40" y1="270" x2="352" y2="242" stroke="#fff6cf" stroke-width="7" stroke-linecap="round"/>
+        <g class="float">
+          <circle cx="420" cy="258" r="130" style="fill:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.16))" filter="url(#halo)"/>
+          <path d="M420 74 542 410H298Z" fill="url(#glass)" style="stroke:light-dark(#c6c2e6,#8d88c8)" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M420 74 542 410H452Z" fill="#9c8cf0" opacity=".18"/>
+          <path d="M420 74 298 410" stroke="url(#edge)" stroke-width="3"/>
+          <path d="M352 242 490 250" stroke="url(#inner)" stroke-width="8" stroke-linecap="round" opacity=".95"/>
+          <circle cx="490" cy="250" r="7" fill="#fff" filter="url(#soft)"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <div class="scrollhint" aria-hidden="true"></div>
+</header>
+
+<div class="marq" aria-hidden="true"><div id="mq"></div></div>
+
+
+
+<section class="band trad" id="tradition"><div class="wrap">
+  <div class="top">
+    <div>
+      <h2 class="rv">Une sagesse chiite duodécimaine</h2>
+      {% if accueil.tradition_texte %}<div class="txt rv" style="--d:1">{{ accueil.tradition_texte | md | safe }}</div>{% endif %}
+    </div>
+    <div class="conv rv" id="conv" style="--d:2">
+      <svg viewBox="0 0 560 360" role="img" aria-label="Trois sources, le Coran et les Imams, la démonstration et le dévoilement, convergent en une seule lumière : la Ḥikma Mutaʿāliya">
+        <defs><radialGradient id="uni"><stop offset="0" stop-color="#fff"/><stop offset=".22" stop-color="#ffe08a"/><stop offset=".55" stop-color="#b9a6ff" stop-opacity=".45"/><stop offset="1" stop-color="#b9a6ff" stop-opacity="0"/></radialGradient></defs>
+        <g fill="none" stroke-linecap="round">
+          <path class="src" style="--i:0" pathLength="1" d="M20 60 C200 60 260 180 400 180" stroke="#12a866" stroke-width="5"/>
+          <path class="src" style="--i:1" pathLength="1" d="M20 180 C200 180 260 180 400 180" stroke="#1a7cf0" stroke-width="5"/>
+          <path class="src" style="--i:2" pathLength="1" d="M20 300 C200 300 260 180 400 180" stroke="#7447f0" stroke-width="5"/>
+          <path class="sp" style="--i:0" pathLength="1" d="M20 60 C200 60 260 180 400 180" stroke="#fff" stroke-width="3"/>
+          <path class="sp" style="--i:1" pathLength="1" d="M20 180 C200 180 260 180 400 180" stroke="#fff" stroke-width="3"/>
+          <path class="sp" style="--i:2" pathLength="1" d="M20 300 C200 300 260 180 400 180" stroke="#fff" stroke-width="3"/>
+        </g>
+        <text class="cl" x="20" y="38">Coran et Imams</text><text class="cl2" x="20" y="88">al-Qurʾān</text>
+        <text class="cl" x="20" y="158">Démonstration</text><text class="cl2" x="20" y="208">al-burhān</text>
+        <text class="cl" x="20" y="278">Dévoilement</text><text class="cl2" x="20" y="328">al-ʿirfān</text>
+        <g class="unity"><circle cx="420" cy="180" r="110" fill="url(#uni)"/><circle cx="420" cy="180" r="12" fill="#fff"/>
+        <text class="cl" x="420" y="320" text-anchor="middle">al-Ḥikma al-Mutaʿāliya</text></g>
+      </svg>
+    </div>
+  </div>
+  {% set cols = ["--y","--b","--v","--g","--r","--o"] %}
+  <div class="line" id="line">{% for s in accueil.savants %}<div class="fig rv{% if loop.first %} main{% endif %}" style="--k:var({{ cols[loop.index0 % 6] }});--d:{{ loop.index0 }}"><h3>{{ s.nom | e }}</h3>{% if s.texte %}<p>{{ s.texte | e }}</p>{% endif %}</div>{% endfor %}</div>
+</div></section>
+
+<section class="band" id="concepts"><div class="wrap">
+  <h2 class="rv">{{ accueil.concepts_titre | e }}</h2>
+  {% if accueil.concepts_intro %}<p class="lede rv" style="--d:1">{{ accueil.concepts_intro | e }}</p>{% endif %}
+  <div class="spec" id="spec">{% for c in concepts %}<div class="c rv" id="c-{{ c.id }}" style="--k:var({{ c.k }});--d:{{ loop.index0 % 3 }}"><span class="dot"></span><h3>{{ c.fr | e }}</h3>{% if c.ar %}<div class="t">{{ c.ar | e }}</div>{% endif %}{% if c.description %}<p>{{ c.description | e }}</p>{% endif %}<button data-id="{{ c.id }}">Analyses sur ce thème</button></div>{% endfor %}</div>
+</div></section>
+
+<section class="band" id="analyses"><div class="wrap">
+  <h2 class="rv">Analyses</h2>
+  {% if accueil.analyses_intro %}<p class="lede rv" style="--d:1">{{ accueil.analyses_intro | e }}</p>{% endif %}
+  <div class="tools rv" style="--d:2"><div class="chips" id="chips"><button class="chip" data-id="all" aria-pressed="true"><i></i>Tout</button>{% for c in concepts %}<button class="chip" data-id="{{ c.id }}" aria-pressed="false" style="--k:var({{ c.k }})"><i></i>{{ c.court | e }}</button>{% endfor %}</div><input class="search" id="q" type="search" placeholder="Rechercher une analyse" aria-label="Rechercher une analyse"></div>
+  <div class="grid" id="grid">{% for a in collections.analyses %}{% set c = concepts | trouver(a.data.theme) %}<a class="card" href="{{ a.url }}" data-c="{{ c.id }}" style="--k:var({{ c.k }});--n:{{ loop.index0 }}"><span class="m"><i></i>{{ c.fr | e }} · {{ a.content | lecture }} min</span><h3>{{ a.data.title | e }}</h3>{% if a.data.resume %}<p>{{ a.data.resume | e }}</p>{% endif %}<span class="go">Lire l'analyse <b>→</b></span></a>{% endfor %}
+    <div class="empty" id="empty"{% if collections.analyses.length %} hidden{% endif %}>Aucune analyse publiée pour le moment.</div></div>
+</div></section>
+
+<section class="band letter" id="lettre"><div class="wrap rv">
+  <h2>Recevoir chaque nouvelle analyse</h2>
+  {% if accueil.lettre_intro %}<p class="lede" style="margin:14px auto 0">{{ accueil.lettre_intro | e }}</p>{% endif %}
+  <form id="nl" name="lettre" method="POST" data-netlify="true" netlify-honeypot="bot-field"><input type="hidden" name="form-name" value="lettre"><p hidden><label>Ne pas remplir <input name="bot-field"></label></p><input type="email" name="email" id="em" required placeholder="votre@adresse.fr" aria-label="Adresse e-mail"><button class="btn main" type="submit">M'inscrire</button></form>
+  <p class="msg" id="msg" aria-live="polite"></p>
+</div></section>
+<script id="cats" type="application/json">{{ concepts | json | safe }}</script>
+<script src="/assets/home.js"></script>

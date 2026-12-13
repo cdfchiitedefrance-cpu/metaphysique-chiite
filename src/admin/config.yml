@@ -1,0 +1,105 @@
+# Espace d'administration du site Métaphysique Chiite (Decap CMS)
+backend:
+  name: github
+  repo: cdfchiitedefrance-cpu/metaphysique-chiite
+  branch: main
+  commit_messages:
+    create: "Nouvelle analyse : {{slug}}"
+    update: "Modification : {{slug}}"
+    delete: "Suppression : {{slug}}"
+
+locale: fr
+site_url: https://metaphysique-chiite.netlify.app
+display_url: https://metaphysique-chiite.netlify.app
+media_folder: src/images
+public_folder: /images
+slug:
+  encoding: ascii
+  clean_accents: true
+  sanitize_replacement: "-"
+
+collections:
+  - name: analyses
+    label: Analyses
+    label_singular: Analyse
+    description: Vos analyses. Chacune devient une page du site.
+    folder: src/analyses
+    extension: md
+    create: true
+    editor: { preview: false }
+    slug: "{{slug}}"
+    sortable_fields: [date, title]
+    summary: "{{title}} — {{date}}"
+    fields:
+      - { label: Titre, name: title, widget: string }
+      - label: Catégorie
+        name: theme
+        widget: relation
+        collection: categories
+        value_field: "{{slug}}"
+        search_fields: [title]
+        display_fields: [title]
+        options_length: 50
+      - { label: Date de publication, name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false }
+      - { label: "Résumé (affiché sur la carte et dans Google)", name: resume, widget: text, required: false }
+      - { label: Texte, name: body, widget: markdown }
+      - { label: "Brouillon (ne pas publier)", name: brouillon, widget: boolean, default: false, required: false }
+
+  - name: categories
+    label: Catégories
+    label_singular: Catégorie
+    description: "Les thèmes de vos analyses. Chaque catégorie devient un rayon du prisme, une carte et un filtre."
+    folder: src/_data/categories
+    extension: json
+    format: json
+    create: true
+    delete: true
+    editor: { preview: false }
+    slug: "{{slug}}"
+    sortable_fields: [ordre, title]
+    fields:
+      - { label: "Nom (en français)", name: title, widget: string }
+      - { label: "Nom en translittération arabe (facultatif)", name: arabe, widget: string, required: false }
+      - { label: "Description (facultatif)", name: description, widget: text, required: false }
+      - { label: "Ordre d'affichage (1 = en haut)", name: ordre, widget: number, value_type: int, default: 99, min: 1 }
+      - label: "Couleur (facultatif)"
+        name: couleur
+        widget: select
+        required: false
+        options:
+          - { label: Rouge, value: rouge }
+          - { label: Orange, value: orange }
+          - { label: Jaune, value: jaune }
+          - { label: Vert, value: vert }
+          - { label: Bleu, value: bleu }
+          - { label: Violet, value: violet }
+
+  - name: textes
+    label: Textes du site
+    editor: { preview: false }
+    files:
+      - name: accueil
+        label: Page d'accueil
+        file: src/_data/accueil.json
+        fields:
+          - { label: "Texte sous le titre principal", name: hero_intro, widget: text, required: false }
+          - { label: "Tradition — texte", name: tradition_texte, widget: markdown, required: false }
+          - label: "Tradition — savants de la frise"
+            name: savants
+            widget: list
+            label_singular: savant
+            fields:
+              - { label: Nom, name: nom, widget: string }
+              - { label: "Texte (facultatif)", name: texte, widget: text, required: false }
+          - { label: "Catégories — titre de la section", name: concepts_titre, widget: string }
+          - { label: "Catégories — introduction", name: concepts_intro, widget: text, required: false }
+          - { label: "Analyses — introduction", name: analyses_intro, widget: text, required: false }
+          - { label: "Lettre d'information — introduction", name: lettre_intro, widget: text, required: false }
+      - name: reglages
+        label: Réglages du site
+        file: src/_data/site.json
+        fields:
+          - { label: Nom du site, name: titre, widget: string }
+          - { label: "Adresse du site (sans / à la fin)", name: url, widget: string }
+          - { label: "Description pour Google", name: description, widget: text }
+          - { label: "Signature de l'auteur", name: auteur, widget: string }

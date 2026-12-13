@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% set pageTitle = (title + " — " + site.titre) if title else (site.titre + " — Mullā Ṣadrā et la Sagesse transcendante") %}
+{% set pageDesc = (resume or site.description) | plain %}
+<title>{{ pageTitle | e }}</title>
+<meta name="description" content="{{ pageDesc | e }}">
+<meta name="author" content="{{ site.auteur | e }}">
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+<meta property="og:type" content="{{ 'article' if title else 'website' }}">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="{{ site.titre | e }}">
+<meta property="og:title" content="{{ pageTitle | e }}">
+<meta property="og:description" content="{{ pageDesc | e }}">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-15 -15 30 30'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23f0304f'/%3E%3Cstop offset='.5' stop-color='%23e8ae00'/%3E%3Cstop offset='1' stop-color='%237447f0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0-12 11 8H-11Z' fill='none' stroke='url(%23g)' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<canvas id="bgl" aria-hidden="true"></canvas><div class="grain" aria-hidden="true"></div>
+
+<nav class="nav" id="nav"><div class="wrap">
+  <a class="logo" href="/"><svg width="30" height="30" viewBox="-15 -15 30 30" aria-hidden="true"><defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#f0304f"/><stop offset=".5" stop-color="#e8ae00"/><stop offset="1" stop-color="#7447f0"/></linearGradient></defs><path d="M0-12 11 8H-11Z" fill="none" stroke="url(#lg)" stroke-width="2.2" stroke-linejoin="round"/></svg><span>Métaphysique Chiite<small>Mullā Ṣadrā · Sagesse transcendante</small></span></a>
+  <ul><li><a href="/#tradition">Tradition</a></li><li><a href="/#concepts">Concepts</a></li><li><a href="/#analyses">Analyses</a></li><li><a href="/#lettre">Lettre</a></li></ul>
+</div><div class="prog" id="prog"></div></nav>
+
+
+{{ content | safe }}
+
+<footer><div class="wrap"><div class="dev"><div class="a" lang="ar" dir="rtl">إلّا أن أقيم حقّاً أو أدفع باطلاً</div><div class="f">« Sauf pour établir un droit ou repousser un faux. » — Imam ʿAlī, Nahj al-Balāgha, sermon 33</div></div><span>{{ site.titre }} · analyses sadriennes de Mullā Ṣadrā, en libre accès</span><span>Par {{ site.auteur }}</span></div></footer>
+<script src="/assets/site.js"></script>
+</body>
+</html>
